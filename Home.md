@@ -125,7 +125,35 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> print(walrus := True)
 True
 ```
+The assignment expression allows you to assign True to walrus, and immediately print the value. But keep in mind that the walrus operator does not do anything that isn’t possible without it. It only makes certain constructs more convenient, and can sometimes communicate the intent of your code more clearly.
 
+Taking an example from 'Real Python' you can see the improvement in code readability and use in **while** loops. So anything that initialises and updates a variable. In code that asks the user for input it would look something like this:
+```python
+   print("Get user input program version 1")
+   inputs = list()
+   current = input("Type 'quit' to quit the program: ")
+   while current != "quit":
+       inputs.append(current)
+       current = input("Type 'quit' to quit the program: ")
+```
+This code is less than ideal. You’re repeating the input() statement, and you are adding *current* to the list before asking the user for it. A better solution can be to use the infinite while loop, then use break to stop the program:
+```python
+   inputs = list()
+   print("Get user input program version 1")
+   while True:
+       current = input("Type 'quit' to quit the program: ")
+       if current == "quit":
+           break
+       inputs.append(current)
+```
+This is better, but we can make it simpler by using the *walrus* operator!
+But using the *walrus* operator you can do:
+```python
+   inputs = list()
+   print("Get user input program version 1")
+   while (current := input("Type 'quit' to quit the program:")) != "quit":
+       inputs.append(current)
+```
 ## 1.5 Sockets
 
 ### How Were Sockets Used Before
