@@ -182,6 +182,17 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
 
 
 ### New Socket Interface Examples
+The new sockets module on python defines [2 new functions](https://docs.python.org/3/whatsnew/3.8.html#socket) which define the 2 changes as:
+
+**"Added create_server() and has_dualstack_ipv6() convenience functions to automate the necessary tasks usually involved when creating a server socket, including accepting both IPv4 and IPv6 connections on the same socket. (Contributed by Giampaolo Rodolà in bpo-17561.)"**
+
+This shows two new methods. 
+
+has_dualstack_ipv6()
+
+create_server()
+
+
 
  
 # Part two (5:30 – till end…)
