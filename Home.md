@@ -97,13 +97,34 @@ Or if you like, you can run the python binary that you compiled in the earlier s
 ```
 
 ## 1.4 Assignment Expressions
-
+The new **Assignment Expression** in Python3.8 is known as the 'walrus operator'. The technical detail of this feature is covered in [PEP 572](https://www.python.org/dev/peps/pep-0572/).
+This operator is often called the walrus operator as it resembles the eyes and tusks of a walrus on its side.
 
 ### Why The Change
-
+It's used to assign and return a value in the same expression.
 
 ### Code Examples
-
+Consider the following code segment on Python 2.7:
+```bash
+>>> walrus = False
+>>> print(walrus)
+False
+>>> print(walrus := True)
+  File "<stdin>", line 1
+    print(walrus := True)
+                 ^
+SyntaxError: invalid syntax
+>>>
+```
+And on Python3.8 we can do:
+```bash
+$ python3.8
+Python 3.8.0 (default, Oct 29 2019, 15:51:20) 
+[GCC 5.4.0 20160609] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> print(walrus := True)
+True
+```
 
 ## 1.5 Sockets
 
