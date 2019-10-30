@@ -7,25 +7,26 @@ IoT Meetup Wednesday 30th October
 # Part 1 (What's New in Python 3.8)
 [Python 3.8](https://www.python.org/downloads/source/) (stable) was released on October 14th 2019.
 This talk is going through 2 new concepts in Python 3.8. However for anyone who wants to try this out on their own Linux machine there is a setup and tutorial guide here to help you. This WiKi also contains links to some example source code to try out.
-
-## Creating A Python Virtual Environment
-First things first. Before cloning the repo you should setup a python virtual environment so that nothing used in this project will inter-fear with anything else you are working on. If you are new to setting up python virtual environments go to our [Python Setup Wiki](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Python-Setup) page and follow the instructions.
+If you are a python developer and have your own python virtual environment then you can skip section 1.1 and create your own for this project. But it is not a requirement, but recommended to stop conflict with other python projects you may have or work on in the future. If you want to create your own virtual environment then please follow through steps 1.1.
 
 
+## 1.1 Creating A Python Virtual Environment
+First things first. Before cloning the repo you should setup a python virtual environment so that nothing used in this project will interfere with anything else you are working on. If you are new to setting up python virtual environments go to our [Python Setup Wiki](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Python-Setup) page and follow the instructions.
 
-## Setup Python 3.8 On Your Linux System
+
+## 1.2 Setup Python 3.8 On Your Linux System
 Your Linux distribution will probably not have the latest version of Python, or maybe you just want to be able to build the latest, greatest version yourself. Here are the steps you need to take to build Python from source:
 
 *Step 1: Download the Source Code*
 To start, you need to get the Python source code. Python.org makes this fairly easy. If you go to the Downloads page, you will see the latest source for Python 3 at the top. (Make sure you don’t grab Legacy Python, Python 2.)
 
 When you select the version, at the bottom of the page there is a Files section. Select the Gzipped source tarball and download it to your machine. If you prefer a command line method, you can easily use wget to download it to your current directory:
-
+```bash
 $ wget https://www.python.org/ftp/python/3.8.0/Python-3.8.0.tgz
+```
 
 *Step 2: Prepare Your System*
-
-There are a few distro-specific steps involved in building Python from scratch. The goal of each step is the same on all distros, but you might need to translate to your distribution if it does not use apt-get:
+There are a few distro-specific steps involved in building Python from scratch. The goal of each step is the same on all distros, but you might need to translate to your distribution if it does not use *apt-get* as the software package manager:
 
 The first step you should take when doing an operation like this is to update the system packages on your machine before you start. On Debian, this is what that looks like:
 
@@ -74,9 +75,28 @@ $ python3.6 -V
 Python 3.6.5
 ```
 
-## Running Python 3.8 On your System
+## 1.3 Running Python 3.8 On your System
+If you followed the steps up till now you will a local project folder with the compiled source for Python3.8 on your system *AND* you will have installed python3.8 into your system folder at: **/usr/local/bin/python3.8**. 
 
-## Assignment Operator
+You can run your python3.8 interpretor simply using the python3.8 binary executable within your /usr/local/bin folder like:
+```bash
+   $/> python3.8
+   Python 3.8.0 (default, Oct 29 2019, 15:51:20) 
+   [GCC 5.4.0 20160609] on linux
+   Type "help", "copyright", "credits" or "license" for more information.
+   >>>
+```
+Or if you like, you can run the python binary that you compiled in the earlier step. Hence if you installed and downloaded your python3.8 source into ~/myworkspace/Python-3.8.0 you can do:
+```bash
+   $/> cd ~/myworkspace/Python-3.8.0
+   $/> ./python
+   Python 3.8.0 (default, Oct 29 2019, 15:51:20) 
+   [GCC 5.4.0 20160609] on linux
+   Type "help", "copyright", "credits" or "license" for more information.
+   >>>
+```
+
+## 1.4 Assignment Expressions
 
 
 ### Why The Change
@@ -85,7 +105,7 @@ Python 3.6.5
 ### Code Examples
 
 
-## Sockets
+## 1.5 Sockets
 
 ### How Were Sockets Used Before
 
