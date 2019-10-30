@@ -155,8 +155,31 @@ But using the *walrus* operator you can do:
        inputs.append(current)
 ```
 ## 1.5 Sockets
+There are many socket programming guides and examples on Python that are written better than I can achieve! For details on Sockets [Real Python](https://realpython.com/python-sockets/#socket-api-overview) have in my opinion the best overview that I've seen. And I'll be pulling from this to provide examples
 
 ### How Were Sockets Used Before
+The most basic is an echo server from *'Real Python'* shown below:
+```python
+#!/usr/bin/env python3
+
+import socket
+
+HOST = '127.0.0.1'  # Standard loopback interface address (localhost)
+PORT = 65432        # Port to listen on (non-privileged ports are > 1023)
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+    s.bind((HOST, PORT))
+    s.listen()
+    conn, addr = s.accept()
+    with conn:
+        print('Connected by', addr)
+        while True:
+            data = conn.recv(1024)
+            if not data:
+                break
+            conn.sendall(data)
+```
+
 
 ### New Socket Interface Examples
 
