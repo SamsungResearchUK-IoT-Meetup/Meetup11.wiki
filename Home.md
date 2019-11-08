@@ -175,22 +175,83 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         print('Connected by', addr)
         while True:
             data = conn.recv(1024)
+            print("Yasuko's server got this message: {}".format(data))
             if not data:
                 break
             conn.sendall(data)
 ```
+This shows the typical pattern of creating a socket interface which is to:
+1. Create the correct type of socket (e.g. IP v4, IP v6, UNIX, etc...) and the type of protocol (stream, datagram, raw etc..).
+2. Once you have the socket object you bind it to a port and address.
+3. Once your socket is bound to a port and address you call the **listen()** method on it.
+You are now ready to receive data from the socket.
 
+This is shown in the [echoserver.py](https://github.com/SamsungResearchUK-IoT-Meetup/Meetup11/blob/master/socket/echoserver.py) code in our meetup repository. You can try this out by opening up to terminals, in one run the echo server with:
+```bash
+   />$ python echoserver.py 
+   Connected by ('127.0.0.1', 47638)
+```
+in the other terminal connect to your echo server with telnet like:
+```bash
+   $/> telnet localhost 65432
+   Trying 127.0.0.1...
+   Connected to localhost.
+```
+You are now connected to your server. You can send messages by typing on the telnet client and see them pop up in the server console window. If you type 'hello world' on your telnet terminal window:
+```bash
+   $/> telnet localhost 65432
+   Trying 127.0.0.1...
+   Connected to localhost.
+   Escape character is '^]'.
+
+   hello world
+   hello world
+```
+It should look like this on the echo server console:
+```bash
+   $/> python echoserver.py 
+   Connected by ('127.0.0.1', 47638)
+   Yasuko's server got this message: b'\r\n'
+   Yasuko's server got this message: b'hello world\r\n'
+```
 
 ### New Socket Interface Examples
 The new sockets module on python defines [2 new functions](https://docs.python.org/3/whatsnew/3.8.html#socket) which define the 2 changes as:
 
 **"Added create_server() and has_dualstack_ipv6() convenience functions to automate the necessary tasks usually involved when creating a server socket, including accepting both IPv4 and IPv6 connections on the same socket. (Contributed by Giampaolo Rodolà in bpo-17561.)"**
 
-This shows two new methods. 
+This shows two new methods **has_dualstack_ipv6()** which is used to detect a platform that is capable of detecting IPV6. The other method **create_server()** short circuits the need to do a call for bind and listen. It also applies default parameters for the type of socket to create, data buffer size and protocol supported which are AF_INET, STREAM and 1024 bytes buffer size.
 
-has_dualstack_ipv6()
+You should be able to see this in the file [createServer_python3-8.py](https://github.com/SamsungResearchUK-IoT-Meetup/Meetup11/blob/master/socket/createServer_python3-8.py) which looks like:
 
-create_server()
+```python
+import socket
+
+HOST = '127.0.0.1'  # Standard loopback interface address (localhost)
+PORT = 65433        # Port to listen on (non-privileged ports are > 1023)
+
+with socket.create_server(addr) as s:
+    conn, addr = s.accept()
+    with conn:
+        print('Connected by', (HOST, PORT))
+        while True:
+            data = conn.recv(1024)
+            print("Yasuko's server got this message: {}".format(data))
+            if not data:
+                break
+            conn.sendall(data)
+```
+
+You will notice all the heavy lifting is done with this line:
+
+```python
+   with socket.create_server(addr) as s:
+```
+The next method call is to listen on the socket. There is no need to specify stream type, address family, bind to a port and socket, or call the **listen** method. You just need to accept data on this socket. You can try this out on your local machine by opening two terminals in one terminal do:
+
+```bash
+
+```
 
 
 
