@@ -225,12 +225,14 @@ This shows two new methods **has_dualstack_ipv6()** which is used to detect a pl
 You should be able to see this in the file [createServer_python3-8.py](https://github.com/SamsungResearchUK-IoT-Meetup/Meetup11/blob/master/socket/createServer_python3-8.py) which looks like:
 
 ```python
+#!/usr/bin/env python3.8
+
 import socket
 
 HOST = '127.0.0.1'  # Standard loopback interface address (localhost)
 PORT = 65433        # Port to listen on (non-privileged ports are > 1023)
 
-with socket.create_server(addr) as s:
+with socket.create_server((HOST, PORT)) as s:
     conn, addr = s.accept()
     with conn:
         print('Connected by', (HOST, PORT))
@@ -248,11 +250,42 @@ You will notice all the heavy lifting is done with this line:
    with socket.create_server(addr) as s:
 ```
 The next method call is to listen on the socket. There is no need to specify stream type, address family, bind to a port and socket, or call the **listen** method. You just need to accept data on this socket. You can try this out on your local machine by opening two terminals in one terminal do:
+```bash
+   $\> python3.8 createServer_python3-8.py 
+   Connected by ('127.0.0.1', 65433)
+```
+In the other terminal connect to your server using the telnet client like this:
 
 ```bash
-
+telnet localhost 65433
+Trying 127.0.0.1...
+Connected to localhost.
+Escape character is '^]'.
 ```
 
+Notice that you are using the **python3.8** binaries to run the script that you previously setup on your machine.
+
+Now you can type **hello world** on your telnet client, which should be echoed back, and a print statement pushed out on your server like:
+
+```bash
+telnet localhost 65433
+Trying 127.0.0.1...
+Connected to localhost.
+Escape character is '^]'.
+
+hello wolrd
+hello wolrd
+
+``` 
+
+On your server you should see:
+```bash
+   $\> python3.8 createServer_python3-8.py 
+   Connected by ('127.0.0.1', 65433)
+   Yasuko's server got this message: b'\r\n'
+   Yasuko's server got this message: b'hello wolrd\r\n'
+```
+Great! You are now using the new **create_server** method used in python 3.8! :-) 
 
 
  
